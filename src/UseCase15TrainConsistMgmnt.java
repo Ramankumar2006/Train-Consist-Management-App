@@ -1,25 +1,14 @@
-/**
- * =========================================================================
- * MAIN CLASS - UseCase15TrainConsistMgmnt
- * =========================================================================
- * * Use Case 15: Safe Cargo Assignment Using try-catch-finally
- * * Description:
- * This class safely assigns cargo to goods bogies
- * while handling unsafe combinations using structured
- * exception handling blocks.
- * * @author Developer
- * @version 15.0
- */
+
 public class UseCase15TrainConsistMgmnt {
 
-    // ---- CUSTOM RUNTIME EXCEPTION ----
+
     static class CargoSafetyException extends RuntimeException {
         public CargoSafetyException(String message) {
             super(message);
         }
     }
 
-    // Goods Bogie model
+
     static class GoodsBogie {
         String shape;
         String cargo;
@@ -28,11 +17,11 @@ public class UseCase15TrainConsistMgmnt {
             this.shape = shape;
         }
 
-        // Assign cargo with safety validation
+
         void assignCargo(String cargo) {
             try {
                 System.out.println("-------------------------------------------");
-                // Rule: Rectangular bogie cannot carry petroleum
+
                 if (this.shape.equalsIgnoreCase("Rectangular") && cargo.equalsIgnoreCase("Petroleum")) {
                     throw new CargoSafetyException("Unsafe cargo assignment!");
                 }
